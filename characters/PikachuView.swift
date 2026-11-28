@@ -15,6 +15,7 @@ import Cocoa
 
 // MARK: Palette (picked by eye from kawaii illustrations + reference files)
 
+private let pikYellow   = NSColor(srgbRed: 0.929, green: 0.827, blue: 0.349, alpha: 1)        // body color
 private let pikPine  = NSColor(srgbRed: 0.137, green: 0.231, blue: 0.349, alpha: 1)         // dark ear tips
 private let pikBrown = NSColor(srgbRed: 0.529, green: 0.365, blue: 0.098, alpha: 1)         // stripe + mouth
 private let pikRose  = NSColor(srgbRed: 0.933, green: 0.349, blue: 0.349, alpha: 1)         // cheek blush
