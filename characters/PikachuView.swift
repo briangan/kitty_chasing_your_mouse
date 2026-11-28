@@ -154,16 +154,16 @@ final class PikachuView: CharacterView {
         let path = NSBezierPath()
         path.move(to: a)
         // Zigzag: control points give the lightning-bolt shape
-        path.curve(to: c1, controlPoint1: (a.x + c1.x) * 0.5, controlPoint2: (a.y + c1.y) * 0.5)
+        path.curve(to: c1, controlPoint1: CGPoint(x: (a.x + c1.x) * 0.5, y: (a.y + c1.y) * 0.5))
         let mid = CGPoint(x: c1.x + c2.x - a.x, y: c1.y + c2.y - a.y)
         path.curve(to: c2, controlPoint1: mid, controlPoint2: mid)
         // Spike tip
-        path.line(to: (c2.x + 6, c2.y))
+        path.line(to: CGPoint(x: c2.x + 6, y: c2.y))
         path.line(to: c2)
         path.lineCapStyle = .round
         
         // Dark outline
-        path.lineWidth = w + pikLine.lineWidth * 3
+        path.lineWidth = w + lineW * 3
         pikLine.setStroke()
         path.stroke()
         
