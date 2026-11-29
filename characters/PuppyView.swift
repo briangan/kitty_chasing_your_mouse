@@ -33,7 +33,7 @@ private let pBlush    = NSColor(srgbRed: 0.929, green: 0.600, blue: 0.580, alpha
 private let pTag      = NSColor(srgbRed: 0.918, green: 0.686, blue: 0.760, alpha: 1)
 private let pBuckle   = NSColor(srgbRed: 0.992, green: 0.898, blue: 0.878, alpha: 1)
 
-final class PuppyView: KittyView {
+final class PuppyView: CharacterView {
 
     /// Same outline helpers as the kitty, different ink.
     var outlineColor: NSColor { pLine }
