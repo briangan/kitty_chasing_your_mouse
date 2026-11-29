@@ -158,33 +158,7 @@ class KittyView: CharacterView {
     }
 
 
-    // MARK: - Drawing helpers -----------------------------------
-
-    func blob(_ ctx: CGContext, _ c: CGPoint, _ rx: CGFloat, _ ry: CGFloat,
-                      angle: CGFloat = 0, fill: NSColor, stroke: Bool = true, width: CGFloat = lineW) {
-        ctx.saveGState()
-        ctx.translateBy(x: c.x, y: c.y)
-        ctx.rotate(by: angle)
-        let p = NSBezierPath(ovalIn: NSRect(x: -rx, y: -ry, width: rx * 2, height: ry * 2))
-        fill.setFill()
-        p.fill()
-        if stroke { inkStroke(p, width) }
-        ctx.restoreGState()
-    }
-
-    /// Runs `body` with drawing clipped to `path`.
-    func clipped(_ ctx: CGContext, to path: NSBezierPath, _ body: () -> Void) {
-        ctx.saveGState()
-        path.addClip()
-        body()
-        ctx.restoreGState()
-    }
-
-    /// Thick limb with outline (used for the stubby legs).
-    func stub(_ a: CGPoint, _ b: CGPoint, width: CGFloat, color: NSColor) {
-        line(a, b, width: width + lineW * 2, color: ink)
-        line(a, b, width: width, color: color)
-    }
+    
 
     // A cubic Bézier, used for striped tails.
     struct Cubic {

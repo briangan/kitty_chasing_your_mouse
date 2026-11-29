@@ -8,7 +8,7 @@ import Cocoa
 
 final class CharacterController: NSObject {
     private enum State { case gone, chasing, goingToNap, sleeping, waking, biting, petting, fading }
-    public enum CharacterType { case kitty, puppy }
+    public enum CharacterType { case kitty, puppy, pikachu }
 
     private let window: NSWindow
     private var view: CharacterView
@@ -96,7 +96,7 @@ final class CharacterController: NSObject {
         }
     }
 
-    /// Switches the current character between Kitty and Puppy.
+    /// Switches the current character among CharacterType
     /// Fades the current character instantly and resets the new character to a waiting pose.
     func switchToCharacter(_ type: CharacterType) {
         enter(.fading)
@@ -107,6 +107,8 @@ final class CharacterController: NSObject {
             newView = KittyView(frame: NSRect(origin: .zero, size: spriteSize))
         case .puppy:
             newView = PuppyView(frame: NSRect(origin: .zero, size: spriteSize))
+        case .pikachu:
+            newView = PikachuView(frame: NSRect(origin: .zero, size: spriteSize))
         }
         newView.onClick = { [weak self] in self?.characterClicked() }
 
@@ -114,25 +116,6 @@ final class CharacterController: NSObject {
         
         self.window.contentView = newView
         
-        /*
-        // Reset internal state for the new character
-        self.pos = .zero
-        self.vel = .zero
-        self.facing = 1
-        self.alpha = 1
-        self.sitting = true
-        self.sitInPlace = true
-        self.noChaseUntil = CACurrentMediaTime() + 1.0
-        
-        // Configure view for waiting pose
-        self.view.mouthOpen = 0
-        self.view.lookUp = 0
-        self.view.petting = false
-        self.view.showPointer = false
-        self.view.pose = .sit
-        
-        self.enter(.chasing)
-        */
         spawn(near: NSEvent.mouseLocation)
     }
 
