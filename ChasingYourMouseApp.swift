@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         charactersMenu = NSMenu()
         let kittyItem = NSMenuItem(title: "Kitty", action: #selector(switchToKitty), keyEquivalent: "")
         kittyItem.target = self
-        kittyItem.state = .on
+        // kittyItem.state = .on
         
         let puppyItem = NSMenuItem(title: "Puppy", action: #selector(switchToPuppy), keyEquivalent: "")
         puppyItem.target = self
@@ -62,9 +62,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let pikachuItem = NSMenuItem(title: "Pikachu", action: #selector(switchToPikachu), keyEquivalent: "")
         pikachuItem.target = self
         
+        let maItem = NSMenuItem(title: "Martial Artist", action: #selector(switchToMartialArtist), keyEquivalent: "")
+        maItem.target = self
+        maItem.state = .on
+        
         charactersMenu.addItem(kittyItem)
         charactersMenu.addItem(puppyItem)
         charactersMenu.addItem(pikachuItem)
+        charactersMenu.addItem(maItem)
         
         let menuItemForSubmenu = NSMenuItem(title: "Which Character", action: nil, keyEquivalent: "")
         menuItemForSubmenu.submenu = charactersMenu
@@ -176,6 +181,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func switchToPikachu() {
         selectInCharactersSubmenu("Pikachu")
         characterCtrl.switchToCharacter(.pikachu)
+    }
+    
+    @objc private func switchToMartialArtist() {
+        selectInCharactersSubmenu("Martial Artist")
+        characterCtrl.switchToCharacter(.martial_artist)
     }
 }
 

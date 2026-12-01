@@ -118,9 +118,9 @@ final class PikachuView: CharacterView {
         
         // Toe lines on the paws
         for cx in [-8, 10] {
-            blob(ctx, P(cx, 2.5), 4.3, 3.0, fill: pikYellow)
+            blob(ctx, P(CGFloat(cx), 2.5), 4.3, 3.0, fill: pikYellow)
             for dx in [-1.6, 0, 1.6] {
-                line(P(cx + dx - 0.3, 3.8), P(cx + dx + 0.3, 1.6), width: 0.7, color: pikLine.withAlphaComponent(0.8))
+                line(P(CGFloat(cx) + dx - 0.3, 3.8), P(CGFloat(cx) + dx + 0.3, 1.6), width: 0.7, color: pikLine.withAlphaComponent(0.8))
             }
         }
         
@@ -162,7 +162,8 @@ final class PikachuView: CharacterView {
         path.move(to: a)
         
         // First curve — downward bend
-        path.curve(to: c1, controlPoint1: CGPoint(x: (a.x + c1.x) * 0.5, y: (a.y + c1.y) * 0.5))
+        path.curve(to: c1, controlPoint1: CGPoint(x: (a.x + c1.x) * 0.5, y: (a.y + c1.y) * 0.5),
+                   controlPoint2: CGPoint(x: (a.x + c1.x) * 0.1, y: (a.y + c1.y) * 0.1))
         
         // Zigzag: control points are on opposite sides so the middle curve creates the
         // lightning-bolt "kink" in the tail

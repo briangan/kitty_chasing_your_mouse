@@ -8,7 +8,7 @@ import Cocoa
 
 final class CharacterController: NSObject {
     private enum State { case gone, chasing, goingToNap, sleeping, waking, biting, petting, fading }
-    public enum CharacterType { case kitty, puppy, pikachu }
+    public enum CharacterType { case kitty, puppy, pikachu, martial_artist }
 
     private let window: NSWindow
     private var view: CharacterView
@@ -42,13 +42,13 @@ final class CharacterController: NSObject {
     private var handShown = false
 
     // Flags for outside to set --------------------
-    var respawnLater = true
+    var respawnLater = false
 
     /// When true, the real pointer is frozen in the kitty's mouth during the 3-second hold.
     var freezeCursor = false
 
     override init() {
-        let v = KittyView(frame: NSRect(origin: .zero, size: spriteSize))
+        let v = MartialArtistView(frame: NSRect(origin: .zero, size: spriteSize))
         // A non-activating panel lets you click the kitty without stealing focus from your app.
         let w = NSPanel(contentRect: v.frame, styleMask: [.borderless, .nonactivatingPanel],
                         backing: .buffered, defer: false)
@@ -109,6 +109,8 @@ final class CharacterController: NSObject {
             newView = PuppyView(frame: NSRect(origin: .zero, size: spriteSize))
         case .pikachu:
             newView = PikachuView(frame: NSRect(origin: .zero, size: spriteSize))
+        case .martial_artist:
+            newView = MartialArtistView(frame: NSRect(origin: .zero, size: spriteSize))
         }
         newView.onClick = { [weak self] in self?.characterClicked() }
 
