@@ -7,7 +7,7 @@ if [[ $(pwd) == *scripts* ]]; then
 fi
 
 # Use the SRC environment variable if it’s set; otherwise default to "icon.png".
-: ${SRC:=icon.png}
+: ${SRC:=images/icon.png}
 
 DEST="AppIcon.iconset"
 
