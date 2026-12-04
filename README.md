@@ -37,11 +37,14 @@ After launch, a kitty icon will appear at top in your control panel icons area. 
 * [x] Convert the project from classic command-line or manually edited codes to XCode project that follows its structure and template.
 * [x] Rename the project to "Chasing Your Mouse" instead of "Kitty Chasing Your Mouse".
 * [x] About Me dialog pop up.
-* [x] Changed KittyView to be the child class of a common abstract CharacterView, so other animals or characters can be other options to switch to.
+* [x] ChangedKittyView to be the child class of a common abstract CharacterView, so other animals or characters can be other options to switch to.
+
+* [x] Add a sub-menu of the menu item to include available sets of characters.  Currently: kitty, puppy.  Selection of one character would fade current and respawn the target.
 
 ## Incoming
 
-* Add a sub-menu of the menu item to include available sets of characters.  Currently: kitty, puppy
+* Add another character similarly as Puppy.
+
 
 ## Future Ideas
 * Upon respawn, there's a little delay flicker that shows a frame of kitty at old location before showing new kitty else where.  Supposedly kept invisible.
@@ -288,4 +291,41 @@ In func selectInCharactersSubmenu, iterate through items of charactersSubmenu an
 Simple task was done correctly.
 
 I further fixed up the calls of toggling and syncing Freeze Cursor and Repawn Later options between the menu checkmarks and controller.
+
+
+## Version 0.8.3
+2026/11/30 2PM
+
+### AI agent used: Opencode + local qwen3.6-35B-A3B-Claude-4.7-Plus-abliterated-uncenfull:Q2\_K\_MTX
+
+#### Prompt
+```
+Can you try to create one ./characters/PikachuView.swift and draw the animal in various animated poses using CoreGraphics by following KittyView.swift?
+```
+
+#### Result
+In Plan mode, it was clear of the steps of how to analyze related code files and create steps of changes.
+
+The class was defined correctly and drawing methods were implemented.  But there were a few minor wrong syntax for drawing lines with point arguments.  After follow up requests to fix the specific errors, the successful build could show a Pikachu coming.  But the looks of that Pikachu was really skewed with parts out of shape.  Probably the previous fixes of line drawing statements were incorrect.
+
+#### Prompt
+```
+Rewrite the draw methods ./characters/PikachuView.swift using CoreGraphics to draw the animal in various animated poses to match the images (./images/pikachu-chasing.jpg and ./images/pikachu-sleep.jpg).
+```
+
+## Version 0.8.3
+2026/11/2 3PM
+
+### AI agent used: Claude Code Sonnet 5.5
+
+#### Prompt
+```
+Help create a MartialArtistView.swift that draws the character using CoreGraphics, simular to how KittyView implements CharacterView.  The attached running image would be the look of chasing.  The punching would be the catch of mouse pointer and punching it a few times instead of biting.  The meditation image would be the look of sleeping.
+```
+
+#### Result
+Initially already has one minor syntax error in method definition.
+Look is the part that it fails to look clean with different proper sizes; for example, the legs are quite thick unnecessarily.  
+But the poses have positions of parts and movements.
+
 
