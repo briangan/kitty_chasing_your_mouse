@@ -59,8 +59,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let puppyItem = NSMenuItem(title: "Puppy", action: #selector(switchToPuppy), keyEquivalent: "")
         puppyItem.target = self
         
-        let pikachuItem = NSMenuItem(title: "Pikachu", action: #selector(switchToPikachu), keyEquivalent: "")
-        pikachuItem.target = self
+        /* let pikachuItem = NSMenuItem(title: "Pikachu", action: #selector(switchToPikachu), keyEquivalent: "")
+        pikachuItem.target = self */
         
         let maItem = NSMenuItem(title: "Martial Artist", action: #selector(switchToMartialArtist), keyEquivalent: "")
         maItem.target = self
@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         
         charactersMenu.addItem(kittyItem)
         charactersMenu.addItem(puppyItem)
-        charactersMenu.addItem(pikachuItem)
+        // charactersMenu.addItem(pikachuItem)
         charactersMenu.addItem(maItem)
         
         let menuItemForSubmenu = NSMenuItem(title: "Which Character", action: nil, keyEquivalent: "")
