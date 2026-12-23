@@ -12,9 +12,9 @@ Because my knowledge of Swift framework for Mac application is only at beginner 
 -------------------------------------
 # Current Characters
 
-* ![Kitty in Light Brown & White](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_kitty.png)
-* ![Shinobu Puppy](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_puppy.png)
-* ![Martial Artist](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_martial_artist.png)
+![Kitty in Light Brown & White](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_kitty.png)
+![Shinobu Puppy](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_puppy.png)
+![Martial Artist](https://github.com/briangan/kitty_chasing_your_mouse/blob/main/images/Screenshots/poses_of_martial_artist.png)
 
 -------------------------------------
 # Usage
